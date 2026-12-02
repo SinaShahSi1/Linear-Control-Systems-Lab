@@ -1,0 +1,123 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+		T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+	
+	\title{Report 1}
+	
+	\author{\IEEEauthorblockN{1\textsuperscript{st} Ali Ramezanzadeh}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			ali.ramezan@aut.ac.ir}
+		\and
+		\IEEEauthorblockN{2\textsuperscript{nd} Arian Abdollahi}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			arian.abdollahi@aut.ac.ir}
+		\and
+		\IEEEauthorblockN{3\textsuperscript{rd} Sina Shah Mohammadi}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			alisinashahmohammadi@aut.ac.ir}}
+	
+	\maketitle
+
+	
+	\section{Introduction}
+In this experiment, we want to control the Ball and Beam system using a PV controller.
+The system consists of a horizontal beam that can tilt up or down around its central axis. A ball is placed on this beam, and the goal is to control the tilt of the beam to maintain or guide the position of the ball.
+
+	\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.6\linewidth]{1.jpg}}
+	\caption{Ball and Beam System Using a DC Servo}
+	\label{fig1}
+\end{figure}
+
+The experiment's requirement is an overshoot of less than 4.6 percent and a settling time of 1.5 seconds after applying the PV controller to the system
+
+
+
+	\section{Mathematical Modeling}
+	
+We use the following diagram to derive the mathematical model of the system:
+
+	\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.6\linewidth]{2.jpg}}
+	\caption{Ball and Beam System Model}
+	\label{fig1}
+\end{figure}
+
+After drawing the diagram and writing down the forces applied to the ball, we arrive at the following equations:
+
+\begin{equation}
+	\frac{\theta_{l}(s)}{V_{m}(s)}=\frac{\eta_{g}\eta_{m}K_{t}K_{g}}{J_{eq}R_{m}s^{2}+(B_{eq}R_{m}+\eta_{g}\eta_{m}K_{m}K_{t}K_{g}^{2})s}
+\end{equation}
+
+\begin{equation}
+	\frac{X(s)}{V_{m}(s)}=\frac{{\theta_{l}(s)}{\alpha(s)}{X(s)}}{{V_{m}(s)}{\theta_{l}(s)}{\alpha(s)}}
+\end{equation}
+
+
+After that we use this equations to design PV controller.\newline
+
+\section{Calculations for design PD controller }
+
+\subsection{Desired poles:}
+
+\begin{itemize}
+	
+	\item Overshoot less than 4.6\%
+	\item Settling time around 1.5 s
+	
+\end{itemize}
+
+To design the controller, we calculate the system's transfer function while ignoring the internal loop, and set it equal to the following fraction:
+
+
+\begin{equation}
+	G ={\frac{64.12}{s^{2} + 36.43s}} =1
+\end{equation}
+
+
+"We set the DC motor transfer function to be equivalent to one because it has a much shorter settling time compared to the ball and beam."
+After apply mason's law we find this transfer function :
+\begin{equation}
+    H=\dfrac{0.42K_{p}}{s^{2}+0.42K_{v}s+0.42K_{p}}
+\end{equation}
+Considering the requirements of the problem, we arrive at these desired values:
+\begin{equation}
+	\omega_{n}=3.81\qquad\zeta=0.7
+\end{equation}
+
+Thus:
+$$K_{p}=34.55\qquad K_{v}=12.7$$
+\newpage
+Now we apply this controller to plant
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{4.jpg}}
+	\caption{Simulink}
+	\label{fig3}
+\end{figure}
+here is the step response after apply controller to our plant :
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{3.jpg}}
+	\caption{Step Response}
+	\label{fig4}
+\end{figure}
+
+
+
+
+
+\end{document}
