@@ -117,7 +117,7 @@ This experiments was developed by:
 
 **Institution:** Amirkabir University of Technology (Tehran Polytechnic)  
 **Department:** Electrical Engineering  
-**Course:** Linear Control Lab 
+**Course:** Linear Control Lab  
 **Instructor:** Sina Rabiei  
 **Date:** January 2024
 
