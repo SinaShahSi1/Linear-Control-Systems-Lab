@@ -1,0 +1,197 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+		T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+	
+	\title{Report 1}
+	
+	\author{\IEEEauthorblockN{1\textsuperscript{st} Ali Ramezanzadeh}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			ali.ramezan@aut.ac.ir}
+		\and
+		\IEEEauthorblockN{2\textsuperscript{nd} Arian Abdollahi}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			arian.abdollahi@aut.ac.ir}
+		\and
+		\IEEEauthorblockN{3\textsuperscript{rd} Sina Shah Mohammadi}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			alisinashahmohammadi@aut.ac.ir}}
+	
+	\maketitle
+	
+	\section{Introduction}
+In this section of the experiment, we focus on designing a lead controller to control the position of a DC motor.
+
+Lead controller is designed for the purpose of achieving certain performance specifications in a control system, such as improving the transient response, increasing system stability, and enhancing the overall dynamic behavior. It is commonly used to increase the phase margin of the system, which helps in stabilizing the system and reducing the overshoot and settling time in the transient response.
+
+In the previous section, we obtained the system transfer function using Kirchhoff's law and motor dynamic equations, and we examined its step response to the input.
+
+
+	\begin{figure}[htbp]
+		\centerline{\includegraphics[width=0.6\linewidth]{1.jpg}}
+		\caption{The equivalent circuit of the DC motor}
+		\label{fig1}
+	\end{figure}
+
+\begin{equation}
+	\frac{\theta_{l}(s)}{V_{m}(s)}=\frac{\eta_{g}\eta_{m}K_{t}K_{g}}{J_{eq}R_{m}s^{2}+(B_{eq}R_{m}+\eta_{g}\eta_{m}K_{m}K_{t}K_{g}^{2})s}
+\end{equation}
+
+
+ Considering the obtained transformation function with the given input values in the function's procedure, the transformation function is derived as follows:
+
+
+\begin{equation}
+	\frac{\theta_{l}(s)}{V_{m}(s)}=\frac{64.12}{s^{2}+36.43s}
+\end{equation}
+
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{2.jpg}}
+	\caption{Step response for system without controller}
+	\label{fig2}
+\end{figure}
+
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.4\linewidth]{3.jpg}}
+	\caption{Step info}
+	\label{fig3}
+\end{figure}
+
+
+In this situation, there is no overshoot, and the settling time is greater than  desired state.
+
+\newpage
+
+\section{Calculations for design PI controller }
+
+\subsection{Desired poles:}
+
+\begin{itemize}
+	
+	\item Overshoot less than 5\%
+	\item Settling time less than 0.1 s
+	\item Ki/Kp = 0.001
+	\item $0.01 < ki < 0.001$
+	
+\end{itemize}
+
+Initially, considering the desired values, we determine the poles of interest with this equations.
+
+
+\begin{equation}
+	P.O=100e^{\frac{-\pi\zeta}{\sqrt{1-\zeta^{2}}}}      
+\end{equation}
+
+
+\begin{equation}
+	T_{s}=\frac{4}{\zeta\omega_{n}}
+\end{equation}
+
+
+By utilizing equations 3 and 4, and satisfying the specified conditions, we obtain this information.
+
+$$\zeta^{\prime}=0.69011\quad \omega_{n}^{\prime}=57.96177$$
+
+Before using Lead controller we have this coefficients:
+
+$$\zeta=2.27474\quad \omega_{n}=8.00750$$
+
+We calculate $S_{d}$ using the following formula
+
+\begin{equation}
+	S_{d}={-\zeta^{\prime}\omega_{n}^{\prime}}\pm{j\omega_{n}^{\prime}\sqrt[2]{1-{\zeta^{\prime}}^{2}}}
+\end{equation}
+
+	
+
+Then,we implement our system with PI controller in simulink and after that test some values for Kp and Ki and we reached these two values:
+\begin{itemize}
+	
+	\item Kp = 185
+	\item Ki = 0.185
+	
+\end{itemize}
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=1\linewidth]{simulink pi.jpg}}
+	\caption{simulink modeling}
+	\label{fig4}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{final output vs Ramp.jpg}}
+	\caption{Ramp vs system with PI}
+	\label{fig5}
+\end{figure}
+
+
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{error.jpg}}
+	\caption{error}
+	\label{fig6}
+\end{figure}
+
+
+\newpage
+\subsection{Real Device}
+
+\section{Implementing on a real device}
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{servo.jpg}}
+	\caption{Servo motor ramp response }
+	\label{fig7}
+\end{figure}
+After implementing the PI controller on the servo motor, we observed a significant reduction in system error and didn't experience overshoot.   
+
+
+After that we suppose a system with this transfer function and apply PI controller to it :
+\begin{equation}
+G=\frac{5}{(s+3)(s+8)}
+\end{equation}
+\begin{itemize}
+	
+	\item Overshoot less than 5.7\%
+	\item Settling time less than 5s
+	
+\end{itemize}
+we reached these values :
+$$\zeta=0.6738 $$
+$$\omega_{n}=7.42 $$
+desired pole :
+x = -5+5.48j
+and after we set the desired pole in the equation :
+kp = 8.15
+ki = 10.27
+the PI controller :
+\begin{equation}
+	C = \frac{8.15s + 10.27}{s}
+\end{equation}
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{10.jpg}}
+	\caption{Step response}
+	\label{fig8}
+\end{figure}
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.6\linewidth]{11.jpg}}
+	\caption{Step info}
+	\label{fig9}
+\end{figure}
+\end{document}
