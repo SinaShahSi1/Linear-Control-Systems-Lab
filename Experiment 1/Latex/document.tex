@@ -1,0 +1,208 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+		T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+	
+	\title{Report 1}
+	
+	\author{\IEEEauthorblockN{1\textsuperscript{st} Ali Ramezanzadeh}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			ali.ramezan@aut.ac.ir}
+		\and
+		\IEEEauthorblockN{2\textsuperscript{nd} Arian Abdollahi}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			arian.abdollahi@aut.ac.ir}
+		\and
+		\IEEEauthorblockN{3\textsuperscript{rd} Sina Shah Mohammadi}
+		\IEEEauthorblockA{\textit{dept. of Electrical Engineering} \\
+			\textit{Amirkabir University of Technology}\\
+			Tehran, Iran\\
+			alisinashahmohammadi@aut.ac.ir}}
+	
+	\maketitle
+	
+	\section{Introduction}
+This experiment seeks to control a motor by employing PD, Lead, and PI 
+compensators. At the experiment's conclusion, We should:
+
+	\begin{itemize}
+		\item Acquire the ability to design PD, Lead, and PI controllers.
+		\item Understand how tweaking controller parameters influences the system's response.
+		\item Apply the designed controller and witness the ensuing results.
+	\end{itemize}
+
+	Initially, our goal is to employ a PD controller to bring a DC motor to the desired specifications, meeting the requirements.
+
+	\begin{figure}[htbp]
+		\centerline{\includegraphics[width=0.6\linewidth]{1.jpg}}
+		\caption{The equivalent circuit of the DC motor}
+		\label{fig1}
+	\end{figure}
+
+
+
+
+	\section{Mathematical Modeling}
+	
+	Applying Kirchhoff's Voltage Law (KVL) yields the following equations associated with this electric circuit.
+\begin{equation}
+	V_{m}-R_{m}I_{m}-L_{m}\frac{dI_{m}}{dt}-E_{emf}=0
+\end{equation}
+
+
+Assuming that $ L_{m} \ll R_{m} $ , and in dc motor we know : $E_{emf}=K_{m}\dot{\theta}$ and $T_{m}=\eta_{m}K_{t}I_{m}\implies$
+
+
+
+\begin{equation}
+	I_{m}=\frac{V_{m}-K_{m}\dot{\theta}}{R_{m}}
+\end{equation}
+
+
+\begin{equation}
+	J_{m}\ddot{\theta}=T_{m}-\frac{T_{l}}{\eta_{g}K_{g}}
+\end{equation}
+
+
+\begin{equation}
+	J_{l}\ddot{\theta_{l}}+B_{eq}\dot{\theta}=T_{l}\quad \theta_{m}=K_{g}\theta_{l}
+\end{equation}
+
+
+By substituting these mathematical expressions into each other, we have:
+
+
+\begin{equation}
+	\frac{\theta_{l}(s)}{V_{m}(s)}=\frac{\eta_{g}\eta_{m}K_{t}K_{g}}{J_{eq}R_{m}s^{2}+(B_{eq}R_{m}+\eta_{g}\eta_{m}K_{m}K_{t}K_{g}^{2})s}
+\end{equation}
+In equation (5), $J_{eq}$ is equal to:\\ $J_{l}+\eta_{g}J_{m}K_{g}^{2}$\\
+
+Considering the obtained transformation function with the given input values in the function's procedure, the transformation function is derived as follows:
+
+
+\begin{equation}
+	\frac{\theta_{l}(s)}{V_{m}(s)}=\frac{64.12}{s^{2}+36.43s}
+\end{equation}
+
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{2.jpg}}
+	\caption{Step response for system without controller}
+	\label{fig2}
+\end{figure}
+
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.4\linewidth]{3.jpg}}
+	\caption{Step info}
+	\label{fig3}
+\end{figure}
+
+
+In this situation, there is no overshoot, and the settling time is greater than  desired state.
+
+\newpage
+
+\section{Calculations for design PD controller }
+
+\subsection{Desired poles:}
+
+\begin{itemize}
+	
+	\item Overshoot less than 5\%
+	\item Settling time less than 0.1 s
+	
+\end{itemize}
+
+Initially, considering the desired values, we determine the poles of interest with this equations.
+
+
+\begin{equation}
+	P.O=100e^{\frac{-\pi\zeta}{\sqrt{1-\zeta^{2}}}}      
+\end{equation}
+
+
+\begin{equation}
+	T_{s}=\frac{4}{\zeta\omega_{n}}
+\end{equation}
+
+
+By utilizing equations 7 and 8, and satisfying the specified conditions, we obtain this information.
+
+$$\zeta^{\prime}=0.69011\quad \omega_{n}^{\prime}=57.96177$$
+
+Before using PD controller we have this coefficients:
+
+$$\zeta=2.27474\quad \omega_{n}=8.00750$$
+
+We use the following equations to obtain the coefficients for PD:
+
+\begin{equation}
+	H=\frac{\omega_{n}^{2}(K_{p}+K_{d}s)}{s^{2}+(2\zeta\omega_{n}+\omega_{n}^{2}K_{d})s+K_{p}\omega_{n}^{2}+\omega_{n}^{2}}
+\end{equation}
+Thus:
+
+	$$K_{p}=\frac{\omega_{n}^{\prime2}-\omega_{n}^{2}}{\omega_{n}^{2}}=51.395$$\\
+	$$K_{d}=\frac{2(\zeta^{\prime}\omega_{n}^{\prime}-\zeta\omega_{n})}{\omega_{n}^{2}}=0.6795$$
+	
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{4.jpg}}
+	\caption{Step response after implementing the PD controller }
+	\label{fig4}
+\end{figure}
+
+As seen in the step response above, the settling time is less than 0.1 seconds, but the overshoot is approximately 7.8\%.
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.4\linewidth]{5.jpg}}
+	\caption{Step info after implementing the PD controller }
+	\label{fig5}
+\end{figure}
+
+\newpage
+If we want to reduce the overshoot we need to increase the value of $K_{d}$.
+For example, if we increase the $K_{d}$ coefficient by 0.2 , our overshoot decreases to 4.4\% , and our settling time will still be within an acceptable range of 0.1 seconds.
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{6.jpg}}
+	\caption{step response after adjusting $K_{d}=0.8795$}
+	\label{fig6}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.4\linewidth]{7.jpg}}
+	\caption{step info after adjusting $K_{d}=0.8795$}
+	\label{fig7}
+\end{figure}
+As seen in the step info , after adjusting the coefficients, we have achieved the desired problem requirements, and the overshoot is now less than 5\%.\\
+\newpage
+\subsection{Simulink}
+Now we implement the transfer function and PD controller using Simulink.
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=1.1\linewidth]{8.jpg}}
+	\caption{Simulink modeling }
+	\label{fig7}
+\end{figure}
+\section{Implementing on a real device}
+
+\begin{figure}[htbp]
+	\centerline{\includegraphics[width=0.9\linewidth]{9.jpg}}
+	\caption{Servo motor step response }
+	\label{fig7}
+\end{figure}
+After applying the controller to real motor, we reach a state in which the overshoot in system is less than the predicted value (about 1.1\% less than predicted value in the software). Possible reasons for this event could include the non-linearity of system, inaccuracies in the approximating coefficients, and the real-time nature of the motor.
+
+
+\end{document}
